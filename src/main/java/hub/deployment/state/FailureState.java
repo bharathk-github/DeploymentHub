@@ -4,12 +4,12 @@ import hub.InvalidStateTransitionException;
 
 public class FailureState extends CompletableState implements DeploymentState {
 
-    public CancelState transition(States state)
+    public FailureState transition(States state)
     throws InvalidStateTransitionException
     {
-        if (!state.equals(States.CANCEL))
-            throw new InvalidStateTransitionException("Cannot transition to CANCEL state");
+        if(state == States.FAILURE)
+            return this;
 
-        return new CancelState();
+        throw new InvalidStateTransitionException("Deployment failed already.");
     }
 }
