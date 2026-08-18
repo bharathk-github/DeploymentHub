@@ -3,12 +3,8 @@ package hub;
 import java.util.Random;
 import java.util.random.RandomGeneratorFactory;
 
-import hub.deployment.state.CancelState;
 import hub.deployment.state.DeploymentState;
-import hub.deployment.state.FailureState;
 import hub.deployment.state.PendingState;
-import hub.deployment.state.RunningState;
-import hub.deployment.state.SuccessState;
 
 public class Deployment {
     private final long id;
@@ -24,25 +20,21 @@ public class Deployment {
     }
 
     public void markSuccess() throws InvalidStateTransitionException {
-        state.markSuccess();
-        state = new SuccessState();
+        state = state.transition(DeploymentState.States.SUCCESS);
     }
 
     public void markFailure() throws InvalidStateTransitionException {
-        state.markFailure();
-        state = new FailureState();
+        state = state.transition(DeploymentState.States.FAILURE);
     }
 
     public void markCancel()
     throws InvalidStateTransitionException
     {
-        state.markCancel();
-        state = new CancelState();
+        state = state.transition(DeploymentState.States.CANCEL);
     }
 
     public void markRunning() throws InvalidStateTransitionException{
-        state.markRunning();
-        state = new RunningState();
+        state = state.transition(DeploymentState.States.RUNNING);
     }
 
     public DeploymentState getState() {

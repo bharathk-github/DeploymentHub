@@ -4,17 +4,14 @@ import hub.InvalidStateTransitionException;
 
 public interface DeploymentState {
 
-    public void markSuccess()
-    throws InvalidStateTransitionException;
+    public enum States {
+        PENDING,
+        SUCCESS,
+        FAILURE,
+        CANCEL,
+        RUNNING
+    }
 
-    public void markRunning()
-    throws InvalidStateTransitionException;
-
-    public void markFailure()
-    throws InvalidStateTransitionException;
-
-    public void markCancel()
-    throws InvalidStateTransitionException;
-
+    public DeploymentState transition(States state) throws InvalidStateTransitionException;
 
 }

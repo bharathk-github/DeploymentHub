@@ -2,34 +2,15 @@ package hub.deployment.state;
 
 import hub.InvalidStateTransitionException;
 
-public class CancelState implements DeploymentState{
-    @Override
-    public void markSuccess()
+public class CancelState extends CompletableState implements DeploymentState {
+
+    public CancelState transition(States state)
     throws InvalidStateTransitionException
     {
-        throw new InvalidStateTransitionException("Deployment is already cancelled");
+        if (!state.equals(States.CANCEL))
+            throw new InvalidStateTransitionException("Cannot change from cancelled state");
+
+        return this;
     }
 
-    @Override
-    public void markRunning()
-    throws InvalidStateTransitionException
-    {
-        throw new InvalidStateTransitionException("Deployment is already cancelled");
-
-    }
-
-    @Override
-    public void markFailure()
-    throws InvalidStateTransitionException
-    {
-        throw new InvalidStateTransitionException("Deployment is already cancelled");
-
-    }
-
-    @Override
-    public void markCancel()
-    throws InvalidStateTransitionException
-    {
-        throw new InvalidStateTransitionException("Deployment is already cancelled");
-    }
 }

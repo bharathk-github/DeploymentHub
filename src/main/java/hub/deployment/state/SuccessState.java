@@ -2,31 +2,15 @@ package hub.deployment.state;
 
 import hub.InvalidStateTransitionException;
 
-public class SuccessState implements DeploymentState {
-    @Override
-    public void markSuccess()
+public class SuccessState extends CompletableState implements DeploymentState {
+
+    public CancelState transition(States state)
     throws InvalidStateTransitionException
     {
-        throw new InvalidStateTransitionException("Deployment is already successfully completed");
+        if (!state.equals(States.CANCEL))
+            throw new InvalidStateTransitionException("Can transition only to cancel state");
+
+        return new CancelState();
     }
 
-    @Override
-    public void markRunning()
-    throws InvalidStateTransitionException
-    {
-        throw new InvalidStateTransitionException("Deployment is already successfully completed");
-    }
-
-    @Override
-    public void markFailure()
-    throws InvalidStateTransitionException
-    {
-        throw new InvalidStateTransitionException("Deployment is already successfully completed");
-    }
-
-    @Override
-    public void markCancel()
-    {
-
-    }
 }

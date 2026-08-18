@@ -4,28 +4,17 @@ import hub.InvalidStateTransitionException;
 
 public class PendingState implements DeploymentState{
 
-    @Override
-    public void markSuccess()
+    public DeploymentState transition(States state)
     throws InvalidStateTransitionException
     {
-        throw new InvalidStateTransitionException("Cannot mark a pending state to success");
-    }
+        if (state.equals(States.RUNNING))
+            return new RunningState();
 
-    @Override
-    public void markRunning() {
+        if( state.equals(States.CANCEL))
+            return new CancelState();
 
-    }
-
-    @Override
-    public void markFailure()
-    throws InvalidStateTransitionException
-    {
-        throw new InvalidStateTransitionException("Cannot mark a pending state to failure");
+        throw new InvalidStateTransitionException("Can transition only to RUNNING or CANCEL state.");
 
     }
 
-    @Override
-    public void markCancel() {
-
-    }
 }
