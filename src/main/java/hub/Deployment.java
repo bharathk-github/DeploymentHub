@@ -1,21 +1,24 @@
 package hub;
 
 import java.util.Random;
+import java.util.UUID;
 import java.util.random.RandomGeneratorFactory;
 
 import hub.deployment.state.DeploymentState;
 import hub.deployment.state.PendingState;
 
 public class Deployment {
-    private final long id;
+    private final UUID id;
     private DeploymentState state;
+    private final Request request;
 
-    public Deployment(){
-        id = Random.from(RandomGeneratorFactory.getDefault().create()).nextLong();
+    public Deployment(Request request){
+        id = UUID.randomUUID();
         state = new PendingState();
+        this.request = request;
     }
 
-    public long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -40,5 +43,10 @@ public class Deployment {
     public DeploymentState getState() {
         return state;
     }
+
+    public Request getRequest() {
+        return request;
+    }
+
 
 }

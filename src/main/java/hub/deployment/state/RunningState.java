@@ -4,6 +4,10 @@ import hub.InvalidStateTransitionException;
 
 public class RunningState implements DeploymentState{
 
+    public States getState(){
+        return  States.RUNNING;
+    }
+
     public CompletableState transition(States currentState)
     throws InvalidStateTransitionException
     {

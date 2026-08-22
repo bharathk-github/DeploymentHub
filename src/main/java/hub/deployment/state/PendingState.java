@@ -4,6 +4,11 @@ import hub.InvalidStateTransitionException;
 
 public class PendingState implements DeploymentState{
 
+    @Override
+    public States getState() {
+        return  States.PENDING;
+    }
+
     public DeploymentState transition(States state)
     throws InvalidStateTransitionException
     {

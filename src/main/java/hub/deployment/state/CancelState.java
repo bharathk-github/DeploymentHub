@@ -4,6 +4,10 @@ import hub.InvalidStateTransitionException;
 
 public class CancelState extends CompletableState implements DeploymentState {
 
+    public States getState(){
+        return  States.CANCEL;
+    }
+
     public CancelState transition(States state)
     throws InvalidStateTransitionException
     {

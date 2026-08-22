@@ -12,6 +12,8 @@ public interface DeploymentState {
         RUNNING
     }
 
+    public States getState();
+
     public DeploymentState transition(States state) throws InvalidStateTransitionException;
 
 }
